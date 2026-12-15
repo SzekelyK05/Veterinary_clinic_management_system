@@ -12,10 +12,10 @@ Existing data can be seen by clicking on the show options above the text box.
 The application stores: owners, veterinarians, pets and appointments, that can be either diagnosed or not.
 
 ## Features
-Custom exceptions that check if the introduced values are correct
-Saving updated data using Serializable
-Automatically loaded demo data
+Custom exceptions that check if the introduced values are correct.
+Saving updated data using Serializable.
+Automatically loaded demo data.
 
 ## Future improvements
-Creating a database using Postgresql
-Adding authentication upon opening
+Creating a database using Postgresql.
+Adding authentication upon opening.
