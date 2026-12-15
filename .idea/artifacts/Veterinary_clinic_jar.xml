@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="Veterinary_clinic:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/Veterinary_clinic_jar</output-path>
+    <root id="archive" name="Veterinary_clinic.jar">
+      <element id="module-output" name="Veterinary_clinic" />
+    </root>
+  </artifact>
+</component>
