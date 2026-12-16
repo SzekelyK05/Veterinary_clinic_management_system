@@ -1,7 +1,7 @@
 # Veterinary clinic management system built in java using Swing as frontend
 
 ## How to run
-Open the runnable folder next to readme and run the jar file. The saved data will be inside this folder (clinic.dat).
+Open the runnable folder next to readme and run the jar file. The data is saved in Veterinary_clinic.db Postgresql database.
 
 ## App functions
 Adding new data can be done by selecting the between the action option on the top left and typing in the values, then clicking Submit.
@@ -13,9 +13,7 @@ The application stores: owners, veterinarians, pets and appointments, that can b
 
 ## Features
 Custom exceptions that check if the introduced values are correct.
-Saving updated data using Serializable.
-Automatically loaded demo data.
+Postgresql integration
 
 ## Future improvements
-Creating a database using Postgresql.
 Adding authentication upon opening.
