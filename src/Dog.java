@@ -1,5 +1,4 @@
 public class Dog extends Pet{
-    private static final long serialVersionUID = 1L;
 
     private String breed;
 

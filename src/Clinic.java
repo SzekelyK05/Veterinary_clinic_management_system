@@ -1,8 +1,7 @@
-import java.util.List;
 import java.io.IOException;
+import java.util.List;
 
 public interface Clinic {
-    void save(String fileName) throws IOException;
 
     String getName();
 

@@ -1,8 +1,5 @@
-import java.io.Serializable;
 
-public class Problem implements Serializable {
-    private static final long serialVersionUID = 1L;
-
+public class Problem {
     private int id;
     private String name;
     private int severity; //1: mild ... 5: critical

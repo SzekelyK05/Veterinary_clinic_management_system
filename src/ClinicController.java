@@ -1,19 +1,17 @@
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.IOException;
 import java.util.List;
 import javax.swing.JTextField;
-import java.io.IOException;
 
 // controller: reads the view's fields, calls the clinic, shows the result or the error
 public class ClinicController {
     private final Clinic clinic;
     private final ClinicView view;
-    private final String dataFile;
 
-    ClinicController(Clinic clinic, ClinicView view, String dataFile) {
+    ClinicController(Clinic clinic, ClinicView view) {
         this.clinic = clinic;
         this.view = view;
-        this.dataFile = dataFile;
 
         view.addActionChangeListener(new ActionListener() {
             @Override
@@ -45,15 +43,8 @@ public class ClinicController {
         public void actionPerformed(ActionEvent e) {
             try {
                 view.setOutput(submit(view.getSelectedAction()));
-            } catch (IdException | InvalidValueException ex) {
+            } catch (IdException | InvalidValueException | DatabaseException ex) {
                 view.showError(ex.getMessage());
-                return;
-            }
-            //save after every successful change
-            try {
-                clinic.save(dataFile);
-            } catch (IOException ex) {
-                view.showError("The change was made, but could not be saved: " + ex.getMessage());
             }
         }
     }

@@ -1,10 +1,8 @@
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.io.*;
 
-public class Veterinary implements Clinic, Serializable {
-    private static final long serialVersionUID = 1L;
+public class Veterinary implements Clinic {
 
     private final String name;
     private final List<Owner> owners = new ArrayList<>();
@@ -46,13 +44,10 @@ public class Veterinary implements Clinic, Serializable {
     public void removeVeterinarian(int id) throws IdException {
         Veterinarian vet = findVeterinarian(id);
         if (vet == null) throw new IdException("No veterinarian with id " + id + ".");
-        int open = 0;
         for (Appointment a : appointments) {
-            if (a.getVeterinarian() == vet && !a.isDiagnosed())
-                open++;
+            if (a.getVeterinarian() == vet)
+                throw new IdException("Veterinarian " + vet.getName() + " has appointments, cannot be removed.");
         }
-        if (open > 0)
-            throw new IdException("Veterinarian " + vet.getName() + " still has " + open + " undiagnosed appointment(s).");
         veterinarians.remove(vet);
     }
 
@@ -106,6 +101,8 @@ public class Veterinary implements Clinic, Serializable {
     public void diagnose(int appointmentId, Problem problem, Treatment treatment) throws IdException {
         Appointment appointment = findAppointment(appointmentId);
         if (appointment == null) throw new IdException("No appointment with id " + appointmentId + ".");
+        if (appointment.isDiagnosed())
+            throw new IdException("Appointment " + appointmentId + " is already diagnosed.");
         appointment.diagnose(problem, treatment);
         sortAppointments();
     }
@@ -173,18 +170,5 @@ public class Veterinary implements Clinic, Serializable {
     @Override
     public List<Appointment> getAppointments() { return appointments; }
 
-    //Serializable save
-    @Override
-    public void save(String fileName) throws IOException {
-        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(fileName))) {
-            out.writeObject(this);
-        }
-    }
 
-    //Serializable read
-    public static Veterinary load(String fileName) throws IOException, ClassNotFoundException {
-        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(fileName))) {
-            return (Veterinary) in.readObject();
-        }
-    }
 }

@@ -1,7 +1,5 @@
-import java.io.Serializable;
 
-public abstract class Pet implements Serializable {
-    private static final long serialVersionUID = 1L;
+public abstract class Pet {
     private int id;
     private String name;
     private int age;

@@ -1,7 +1,5 @@
-import java.io.Serializable;
 
-public class Treatment implements Serializable {
-    private static final long serialVersionUID = 1L;
+public class Treatment {
 
     private int id;
     private String description;

@@ -1,7 +1,8 @@
 import java.io.Serializable;
+import java.time.format.DateTimeFormatter;
+import java.time.format.ResolverStyle;
 
-public class Appointment implements Serializable {
-    private static final long serialVersionUID = 1L;
+public class Appointment {
 
     private final int id;
     private String date;
@@ -11,9 +12,14 @@ public class Appointment implements Serializable {
     private Problem problem;
     private Treatment treatment;
 
+    // STRICT refuses dates that do not exist, like February 30
+    static final DateTimeFormatter DATE_FORMAT =
+            DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm").withResolverStyle(ResolverStyle.STRICT);
+
     public Appointment(int id, String date, int duration, Pet pet, Veterinarian veterinarian) throws InvalidValueException {
         InvalidValueException.checkPositive("Appointment id", id);
         InvalidValueException.checkRange("Duration", duration, 1, 480);
+        InvalidValueException.checkDate("Date", date);
         this.id = id;
         this.date = date;
         this.duration = duration;

@@ -58,7 +58,7 @@ public class ClinicView extends JFrame {
         petForm.add(new JLabel(""));
         petForm.add(petIndoor);
         cards.add(petForm, REGISTER_PET);
-        cards.add(form("Appointment id", apId, "Date", apDate, "Duration (minutes)", apDuration,
+        cards.add(form("Appointment id", apId, "Date (yyyy-MM-dd HH:mm)", apDate, "Duration (minutes)", apDuration,
                 "Pet id", apPetId, "Vet id", apVetId), SCHEDULE);
         cards.add(form("Appointment id", diagApId, "Problem", diagProblem, "Severity (1-5)", diagSeverity,
                 "Treatment", diagTreatment, "Medication", diagMedication, "Cost (RON)", diagCost), DIAGNOSE);

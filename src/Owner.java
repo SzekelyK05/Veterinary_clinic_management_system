@@ -2,7 +2,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Owner extends Person{
-    private static final long serialVersionUID = 1L;
 
     private String address;
     private final List<Pet> pets = new ArrayList<>();
