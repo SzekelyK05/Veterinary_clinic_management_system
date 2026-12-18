@@ -1,0 +1,3 @@
+url=jdbc:postgresql://localhost:5432/Veterinary_clinic
+user=postgres
+password=YOUR_POSTGRES_PASSWORD

@@ -1,7 +1,19 @@
 # Veterinary clinic management system built in java using Swing as frontend
 
 ## How to run
-Open the runnable folder next to readme and run the jar file. The data is saved in Veterinary_clinic.db Postgresql database.
+The data is saved in a PostgreSQL database called `Veterinary_clinic`, so it has to be set up once on every computer:
+
+1. Install [PostgreSQL](https://www.postgresql.org/download/) (version 17 or newer) and Java.
+2. Create the database and load the tables and sample data from `database/veterinary_clinic.sql`:
+   ```
+   createdb -U postgres Veterinary_clinic
+   psql -U postgres -d Veterinary_clinic -f database/veterinary_clinic.sql
+   ```
+   (Or create the database in pgAdmin / DataGrip and run the script there.)
+3. Copy `db.properties.example` to `Runnable_Veterinary_clinic_jar/db.properties` and write your PostgreSQL password in it.
+4. Open the `Runnable_Veterinary_clinic_jar` folder and run the jar file from there: `java -jar Veterinary_clinic.jar`.
+
+To run it from IntelliJ instead, also copy `db.properties.example` to `db.properties` in the project folder.
 
 ## App functions
 Adding new data can be done by selecting the between the action option on the top left and typing in the values, then clicking Submit.
